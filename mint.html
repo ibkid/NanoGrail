@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NanoGrail — Mint your seal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0E13;
+    --surface: #12161D;
+    --surface-raised: #171C24;
+    --border: rgba(237, 232, 218, 0.10);
+    --border-strong: rgba(237, 232, 218, 0.18);
+    --text-primary: #EDE8DA;
+    --text-secondary: #9A9689;
+    --text-muted: #656258;
+    --accent: #C9A227;
+    --accent-hover: #E0B93A;
+    --accent-dim: rgba(201, 162, 39, 0.12);
+    --success: #3EBD93;
+    --success-dim: rgba(62, 189, 147, 0.12);
+    --warning: #D98C3A;
+    --warning-dim: rgba(217, 140, 58, 0.12);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  a { color: inherit; }
+
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 20px 40px; }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .wordmark { font-family: var(--font-display); font-weight: 600; font-size: 20px; }
+  .wordmark span { color: var(--accent); }
+
+  .btn {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+  }
+
+  .btn:hover { background: var(--surface-raised); }
+  .btn-accent { border-color: var(--accent); color: var(--accent); }
+  .btn-accent:hover { background: var(--accent-dim); }
+  .btn-full { width: 100%; }
+  .btn-small { padding: 7px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 24px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin: 24px 0 6px;
+  }
+
+  h1 { font-family: var(--font-display); font-weight: 600; font-size: 28px; margin: 0 0 8px; }
+  h2 { font-family: var(--font-body); font-weight: 600; font-size: 16px; margin: 0 0 12px; }
+  .sub { font-size: 14px; color: var(--text-secondary); margin: 0; }
+
+  .verify-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .verify-row:last-child { border-bottom: none; }
+
+  .verify-label { font-size: 13px; color: var(--text-secondary); }
+  .verify-value { font-family: var(--font-mono); font-size: 14px; font-weight: 500; }
+
+  .pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .pill-success { background: var(--success-dim); color: var(--success); }
+  .pill-pending { background: var(--warning-dim); color: var(--warning); }
+
+  .progress-track {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--bg);
+    overflow: hidden;
+    margin: 10px 0 14px;
+  }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-box {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+  }
+  .stat-box p:first-child { font-size: 11px; color: var(--text-muted); margin: 0 0 2px; }
+  .stat-box p:last-child { font-size: 14px; font-weight: 500; margin: 0; }
+
+  #mintGate { display: none; }
+  #mintGate.visible { display: block; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav>
+    <div class="wordmark">Nano<span>Grail</span></div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <a href="dashboard.html" style="font-size:13px; color:var(--text-secondary); text-decoration:none;">Dashboard</a>
+      <button class="btn btn-small" id="navConnectBtn">Connect wallet</button>
+    </div>
+  </nav>
+
+  <p class="eyebrow">Genesis mint</p>
+  <h1>Mint your seal</h1>
+  <p class="sub">500 seals. Ethos-verified only. First cohort of the protocol.</p>
+
+  <div class="card">
+    <h2>Verification</h2>
+    <div class="verify-row">
+      <span class="verify-label">Wallet</span>
+      <span class="verify-value" id="walletValue">not connected</span>
+    </div>
+    <div class="verify-row">
+      <span class="verify-label">Ethos score</span>
+      <span id="ethosPill" class="pill pill-pending">connect to check</span>
+    </div>
+    <button class="btn btn-accent btn-full" id="connectCardBtn" style="margin-top:14px;">Connect wallet to verify</button>
+  </div>
+
+  <div class="card" id="mintGate">
+    <h2>Genesis seal</h2>
+    <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:2px;">
+      <span style="font-size:13px; color:var(--text-secondary);">Minted</span>
+      <span class="verify-value" id="mintedCount">342 / 500</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:68%;"></div></div>
+    <div class="stat-grid">
+      <div class="stat-box"><p>Price</p><p>Gas only</p></div>
+      <div class="stat-box"><p>Chain</p><p>Base</p></div>
+    </div>
+    <button class="btn btn-accent btn-full" id="mintBtn">Mint genesis seal</button>
+  </div>
+
+</div>
+
+<script>
+  // Wallet connect — MetaMask/injected provider stub.
+  // Replace with wagmi/RainbowKit/Ethers for production, and swap the
+  // fake Ethos score below for a real call to the Ethos Network API.
+  async function connectWallet() {
+    if (typeof window.ethereum === 'undefined') {
+      alert('No wallet found. Install MetaMask or another Base-compatible wallet to continue.');
+      return;
+    }
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      const address = accounts[0];
+      const short = address.slice(0, 6) + '…' + address.slice(-4);
+
+      document.getElementById('navConnectBtn').textContent = short;
+      document.getElementById('walletValue').textContent = short;
+
+      // TODO: replace with a real Ethos Network API call using `address`.
+      // This mock always returns a passing score for demo purposes.
+      const mockEthosScore = 1842;
+      const mockThreshold = 1500;
+
+      const pill = document.getElementById('ethosPill');
+      if (mockEthosScore >= mockThreshold) {
+        pill.textContent = mockEthosScore.toLocaleString() + ' · eligible';
+        pill.className = 'pill pill-success';
+        document.getElementById('mintGate').classList.add('visible');
+        document.getElementById('connectCardBtn').textContent = 'Verified';
+        document.getElementById('connectCardBtn').disabled = true;
+      } else {
+        pill.textContent = mockEthosScore.toLocaleString() + ' · below threshold';
+        pill.className = 'pill pill-pending';
+      }
+    } catch (err) {
+      console.error('Wallet connection rejected', err);
+    }
+  }
+
+  document.getElementById('navConnectBtn').addEventListener('click', connectWallet);
+  document.getElementById('connectCardBtn').addEventListener('click', connectWallet);
+
+  document.getElementById('mintBtn').addEventListener('click', () => {
+    // TODO: replace with the real contract write (e.g. via Ethers/Wagmi)
+    // calling the Genesis NFT contract's mint function on Base.
+    alert('This is a mockup. Wire this button to the Genesis NFT contract mint function.');
+    window.location.href = 'dashboard.html';
+  });
+</script>
+
+</body>
+</html>

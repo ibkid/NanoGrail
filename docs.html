@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NanoGrail — Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0E13;
+    --surface: #12161D;
+    --border: rgba(237, 232, 218, 0.10);
+    --border-strong: rgba(237, 232, 218, 0.18);
+    --text-primary: #EDE8DA;
+    --text-secondary: #9A9689;
+    --text-muted: #656258;
+    --accent: #C9A227;
+    --accent-dim: rgba(201, 162, 39, 0.12);
+    --warning: #D98C3A;
+    --warning-dim: rgba(217, 140, 58, 0.12);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 20px 48px; }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .wordmark { font-family: var(--font-display); font-weight: 600; font-size: 20px; }
+  .wordmark span { color: var(--accent); }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin: 24px 0 6px;
+  }
+
+  h1 { font-family: var(--font-display); font-weight: 600; font-size: 26px; margin: 0 0 6px; }
+  .sub { font-size: 14px; color: var(--text-secondary); margin: 0 0 24px; }
+
+  .index-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 28px;
+  }
+  .index-card p { font-size: 11px; color: var(--text-muted); margin: 0 0 10px; }
+  .index-card a { display: block; font-size: 13px; padding: 3px 0; }
+
+  section { border-top: 1px solid var(--border); padding-top: 18px; margin-bottom: 24px; }
+  .section-num { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin: 0 0 6px; }
+  h3 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+  section p.body { font-size: 14px; color: var(--text-secondary); margin: 0; }
+
+  .pill { display: inline-block; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 20px; margin-top: 10px; background: var(--warning-dim); color: var(--warning); }
+
+  .roadmap-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; }
+  .roadmap-row span:last-child { color: var(--text-muted); font-family: var(--font-mono); font-size: 12px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav>
+    <div class="wordmark">Nano<span>Grail</span></div>
+    <a href="index.html" style="font-size:13px; color:var(--text-secondary);">← home</a>
+  </nav>
+
+  <p class="eyebrow">Docs</p>
+  <h1>How NanoGrail works</h1>
+  <p class="sub">The protocol, the token, and the seal, laid out in order.</p>
+
+  <div class="index-card">
+    <p>On this page</p>
+    <a href="#s1">1. The problem</a>
+    <a href="#s2">2. Ethos verification</a>
+    <a href="#s3">3. Genesis collection</a>
+    <a href="#s4">4. Daily check-in</a>
+    <a href="#s5">5. $NANO token</a>
+    <a href="#s6">6. Roadmap</a>
+  </div>
+
+  <section id="s1">
+    <p class="section-num">01</p>
+    <h3>The problem</h3>
+    <p class="body">Bots and sybil wallets have flooded onchain ecosystems. Most protocols have no reliable way to tell a real person apart from a script running a thousand wallets.</p>
+  </section>
+
+  <section id="s2">
+    <p class="section-num">02</p>
+    <h3>Ethos verification</h3>
+    <p class="body">Every wallet is checked against its Ethos Network credibility score before it can mint. Wallets below the threshold are turned away.</p>
+    <span class="pill">threshold: to be finalized</span>
+  </section>
+
+  <section id="s3">
+    <p class="section-num">03</p>
+    <h3>Genesis collection</h3>
+    <p class="body">500 seals mark the founding cohort of verified humans. Genesis holders are first in line for daily $NANO rewards.</p>
+  </section>
+
+  <section id="s4">
+    <p class="section-num">04</p>
+    <h3>Daily check-in</h3>
+    <p class="body">Hold your seal, check in once a day, earn $NANO. Miss a day and that day's reward is gone, no catching up.</p>
+  </section>
+
+  <section id="s5">
+    <p class="section-num">05</p>
+    <h3>$NANO token</h3>
+    <p class="body">The utility token that powers rewards on Base. Supply and allocation are still being finalized.</p>
+  </section>
+
+  <section id="s6">
+    <p class="section-num">06</p>
+    <h3>Roadmap</h3>
+    <div class="roadmap-row"><span>Genesis contract on Base Sepolia</span><span>phase 2</span></div>
+    <div class="roadmap-row"><span>NanoGrail.xyz mint page live</span><span>phase 3</span></div>
+    <div class="roadmap-row"><span>$NANO token deployed</span><span>phase 4</span></div>
+    <div class="roadmap-row"><span>Mainnet launch via Vibestarter</span><span>phase 7</span></div>
+  </section>
+
+</div>
+
+</body>
+</html>

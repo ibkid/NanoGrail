@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NanoGrail — Prove you're human</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0E13;
+    --surface: #12161D;
+    --surface-raised: #171C24;
+    --border: rgba(237, 232, 218, 0.10);
+    --border-strong: rgba(237, 232, 218, 0.18);
+    --text-primary: #EDE8DA;
+    --text-secondary: #9A9689;
+    --text-muted: #656258;
+    --accent: #C9A227;
+    --accent-hover: #E0B93A;
+    --accent-dim: rgba(201, 162, 39, 0.12);
+    --success: #3EBD93;
+    --success-dim: rgba(62, 189, 147, 0.12);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  .wordmark span { color: var(--accent); }
+
+  .btn {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .btn:hover { border-color: var(--border-strong); background: var(--surface-raised); }
+
+  .btn-accent {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-accent:hover { background: var(--accent-dim); }
+
+  .btn-full { width: 100%; }
+
+  .btn-small {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin: 28px 0 14px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 40px;
+    line-height: 1.2;
+    margin: 0 0 16px;
+  }
+
+  .sub {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin: 0 0 28px;
+    max-width: 42ch;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 32px;
+  }
+
+  .step {
+    display: flex;
+    gap: 14px;
+  }
+
+  .step-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .step-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .step-line {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    margin: 6px 0;
+  }
+
+  .step-body { padding-bottom: 24px; }
+  .step:last-child .step-body { padding-bottom: 0; }
+
+  .step-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 5px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 40px;
+  }
+
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 8px;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: var(--font-mono);
+    font-size: 17px;
+    font-weight: 500;
+    margin: 0 0 2px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .wallet-status {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .wallet-status.connected { color: var(--success); }
+
+  @media (max-width: 400px) {
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav>
+    <div class="wordmark">Nano<span>Grail</span></div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <a href="docs.html" style="font-size:13px; color:var(--text-secondary); text-decoration:none;">Docs</a>
+      <button class="btn btn-small" id="navConnectBtn">Connect wallet</button>
+    </div>
+  </nav>
+
+  <p class="eyebrow">Built on Base · Powered by Vibestarter</p>
+
+  <h1>Bots are everywhere. Your reputation shouldn't be one of them.</h1>
+
+  <p class="sub">NanoGrail turns proof of humanity into an NFT, so protocols can tell real people apart from scripts.</p>
+
+  <div class="cta-row">
+    <button class="btn btn-accent btn-full" id="heroConnectBtn">Connect wallet</button>
+    <button class="btn btn-full" onclick="window.location.href='docs.html'">Read the docs</button>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-marker">
+        <div class="step-num">1</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-body">
+        <p class="step-title">Bots flood onchain protocols</p>
+        <p class="step-desc">Sybil wallets farm airdrops, fake engagement, and manipulate reputation systems at scale.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-marker">
+        <div class="step-num">2</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-body">
+        <p class="step-title">Ethos checks your credibility</p>
+        <p class="step-desc">Your Ethos Network score is checked before you're allowed to mint. Wallets below the threshold are turned away.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-marker">
+        <div class="step-num">3</div>
+      </div>
+      <div class="step-body">
+        <p class="step-title">You mint your seal, get rewarded</p>
+        <p class="step-desc">Hold your genesis seal and check in daily for $NANO. Miss a day and that reward is gone.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <p class="stat-value">500</p>
+      <p class="stat-label">genesis seals</p>
+    </div>
+    <div class="stat">
+      <p class="stat-value">Base</p>
+      <p class="stat-label">network</p>
+    </div>
+    <div class="stat">
+      <p class="stat-value">$NANO</p>
+      <p class="stat-label">reward token</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>NanoGrail.xyz</p>
+    <span class="wallet-status" id="walletStatus">not connected</span>
+  </footer>
+
+</div>
+
+<script>
+  // Wallet connect — MetaMask/injected provider stub.
+  // Swap this for wagmi/RainbowKit/Ethers when wiring up Base mainnet + Ethos verification.
+  async function connectWallet() {
+    if (typeof window.ethereum === 'undefined') {
+      alert('No wallet found. Install MetaMask or another Base-compatible wallet to continue.');
+      return;
+    }
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      const address = accounts[0];
+      const short = address.slice(0, 6) + '…' + address.slice(-4);
+
+      document.getElementById('navConnectBtn').textContent = short;
+      document.getElementById('heroConnectBtn').textContent = short;
+      document.getElementById('walletStatus').textContent = 'connected · ' + short;
+      document.getElementById('walletStatus').classList.add('connected');
+
+      // TODO: once connected, call the Ethos Network API here to fetch
+      // this address's credibility score and gate mint eligibility.
+
+      setTimeout(() => { window.location.href = 'mint.html'; }, 600);
+    } catch (err) {
+      console.error('Wallet connection rejected', err);
+    }
+  }
+
+  document.getElementById('navConnectBtn').addEventListener('click', connectWallet);
+  document.getElementById('heroConnectBtn').addEventListener('click', connectWallet);
+</script>
+
+</body>
+</html>

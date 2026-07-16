@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NanoGrail — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0E13;
+    --surface: #12161D;
+    --surface-raised: #171C24;
+    --border: rgba(237, 232, 218, 0.10);
+    --border-strong: rgba(237, 232, 218, 0.18);
+    --text-primary: #EDE8DA;
+    --text-secondary: #9A9689;
+    --text-muted: #656258;
+    --accent: #C9A227;
+    --accent-dim: rgba(201, 162, 39, 0.12);
+    --success: #3EBD93;
+    --success-dim: rgba(62, 189, 147, 0.12);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 20px 40px; }
+
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .wordmark { font-family: var(--font-display); font-weight: 600; font-size: 20px; }
+  .wordmark span { color: var(--accent); }
+
+  .btn {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+  }
+
+  .btn:hover:not(:disabled) { background: var(--surface-raised); }
+  .btn-accent { border-color: var(--accent); color: var(--accent); }
+  .btn-accent:hover:not(:disabled) { background: var(--accent-dim); }
+  .btn-full { width: 100%; }
+  .btn-small { padding: 7px 12px; font-size: 13px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin: 24px 0 6px;
+  }
+
+  h1 { font-family: var(--font-display); font-weight: 600; font-size: 28px; margin: 0 0 20px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .nft-row { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .nft-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: var(--accent-dim); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 15px; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .nft-name { font-size: 14px; font-weight: 600; margin: 0; }
+  .nft-sub { font-size: 12px; color: var(--text-secondary); margin: 0; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .stat-box { background: var(--bg); border-radius: var(--radius); padding: 10px 12px; }
+  .stat-box p:first-child { font-size: 11px; color: var(--text-muted); margin: 0 0 2px; }
+  .stat-box p:last-child { font-family: var(--font-mono); font-size: 15px; font-weight: 500; margin: 0; }
+
+  .feed-title {
+    font-size: 12px; color: var(--text-muted);
+    display: flex; align-items: center; gap: 6px; margin: 0 0 12px;
+  }
+  .feed-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .feed-row:last-child { border-bottom: none; }
+  .feed-row span:last-child { color: var(--text-secondary); }
+
+  .checked-in { border-color: var(--success); background: var(--success-dim); color: var(--success); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav>
+    <div class="wordmark">Nano<span>Grail</span></div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <a href="docs.html" style="font-size:13px; color:var(--text-secondary); text-decoration:none;">Docs</a>
+      <button class="btn btn-small" id="navConnectBtn">Connect wallet</button>
+    </div>
+  </nav>
+
+  <p class="eyebrow">Dashboard</p>
+  <h1>Your seal, your streak</h1>
+
+  <div class="card">
+    <div class="nft-row">
+      <div class="nft-icon">#</div>
+      <div>
+        <p class="nft-name" id="tokenId">Genesis #0341</p>
+        <p class="nft-sub" id="holdStatus">connect wallet to check holdings</p>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box"><p>$NANO balance</p><p id="nanoBalance">128.5</p></div>
+      <div class="stat-box"><p>Today</p><p id="todayStatus">not checked in</p></div>
+    </div>
+    <button class="btn btn-accent btn-full" id="checkinBtn">Check in for today</button>
+  </div>
+
+  <div class="card">
+    <p class="feed-title">Live mint feed</p>
+    <div class="feed-row"><span>Aurora Fields</span><span>204/500 · 2m ago</span></div>
+    <div class="feed-row"><span>Void Runners</span><span>89/1000 · 9m ago</span></div>
+    <div class="feed-row"><span>Paper Kites</span><span>sold out · 14m ago</span></div>
+  </div>
+
+</div>
+
+<script>
+  // Wallet connect — MetaMask/injected provider stub.
+  // Replace with wagmi/RainbowKit/Ethers, and swap the mocked NFT
+  // ownership check + $NANO balance below for real contract reads.
+  async function connectWallet() {
+    if (typeof window.ethereum === 'undefined') {
+      alert('No wallet found. Install MetaMask or another Base-compatible wallet to continue.');
+      return;
+    }
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      const address = accounts[0];
+      const short = address.slice(0, 6) + '…' + address.slice(-4);
+      document.getElementById('navConnectBtn').textContent = short;
+
+      // TODO: replace with a real ownerOf/balanceOf read against the
+      // Genesis NFT contract on Base.
+      document.getElementById('holdStatus').textContent = 'held in ' + short;
+    } catch (err) {
+      console.error('Wallet connection rejected', err);
+    }
+  }
+
+  document.getElementById('navConnectBtn').addEventListener('click', connectWallet);
+
+  // Daily check-in — resets at UTC midnight in this mock.
+  // TODO: replace with either an onchain check-in tx or a signed
+  // message + backend claim, per the decision in Section 11 of the docs.
+  const CHECKIN_KEY_DATE = new Date().toISOString().slice(0, 10);
+  let hasCheckedInToday = false;
+
+  document.getElementById('checkinBtn').addEventListener('click', () => {
+    if (hasCheckedInToday) return;
+    hasCheckedInToday = true;
+    document.getElementById('todayStatus').textContent = 'checked in';
+    document.getElementById('checkinBtn').textContent = 'Checked in for ' + CHECKIN_KEY_DATE;
+    document.getElementById('checkinBtn').disabled = true;
+    document.getElementById('checkinBtn').classList.add('checked-in');
+  });
+</script>
+
+</body>
+</html>
